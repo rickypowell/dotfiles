@@ -201,6 +201,177 @@
                     }
                 }
             }
+        },
+        "llm-gateway": {
+            "name": "LLM Gateway",
+            "package": "@opencode/ai/providers/openai-compatible",
+            "compatibility": {
+                "maxTokensField": "max_completion_tokens",
+                "streamUsage": true
+            },
+            "settings": {
+                "baseURL": "{env:LLM_GATEWAY_BASE_URL}",
+                "apiKey": "{file:~/.llm-gateway-auth/opencode-token}"
+            },
+            "models": {
+                "gpt-6.2-astra": {
+                    "modelID": "us.openai.gpt-6.2-astra",
+                    "name": "GPT-6.2 Astra",
+                    "family": "gpt-astra",
+                    "capabilities": {
+                        "tools": true,
+                        "temperature": false,
+                        "input": [
+                            "text",
+                            "image",
+                            "pdf"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh"
+                            ]
+                        }
+                    },
+                    "limit": {
+                        "context": 1050000,
+                        "input": 922000,
+                        "output": 128000
+                    }
+                },
+                "gpt-6-luna": {
+                    "modelID": "us.openai.gpt-6-luna",
+                    "name": "GPT-6 Luna",
+                    "family": "gpt-luna",
+                    "capabilities": {
+                        "tools": true,
+                        "temperature": true,
+                        "input": [
+                            "text",
+                            "image",
+                            "pdf"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "reasoning": {
+                            "supported": true,
+                            "toggle": true,
+                            "effort": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh"
+                            ]
+                        }
+                    },
+                    "limit": {
+                        "context": 1050000,
+                        "input": 922000,
+                        "output": 128000
+                    }
+                },
+                "gpt-6.2-sol": {
+                    "modelID": "us.openai.gpt-6.2-sol",
+                    "name": "GPT-6.2 Sol",
+                    "family": "gpt-sol",
+                    "capabilities": {
+                        "tools": true,
+                        "temperature": false,
+                        "input": [
+                            "text",
+                            "image",
+                            "pdf"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh"
+                            ]
+                        }
+                    },
+                    "limit": {
+                        "context": 1050000,
+                        "input": 922000,
+                        "output": 128000
+                    }
+                },
+                "gemini-4-neon": {
+                    "modelID": "models/gemini-4-neon",
+                    "name": "Gemini 4 Neon",
+                    "family": "gemini",
+                    "capabilities": {
+                        "tools": true,
+                        "temperature": true,
+                        "input": [
+                            "text",
+                            "image",
+                            "video",
+                            "audio",
+                            "pdf"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": [
+                                "low",
+                                "medium",
+                                "high",
+                                "xhigh"
+                            ]
+                        }
+                    },
+                    "limit": {
+                        "context": 1048576,
+                        "output": 65536
+                    }
+                },
+                "gemini-4-carbon": {
+                    "modelID": "models/gemini-4-carbon",
+                    "name": "Gemini 4 Carbon",
+                    "family": "gemini",
+                    "capabilities": {
+                        "tools": true,
+                        "temperature": true,
+                        "input": [
+                            "text",
+                            "image",
+                            "video",
+                            "audio",
+                            "pdf"
+                        ],
+                        "output": [
+                            "text"
+                        ],
+                        "reasoning": {
+                            "supported": true,
+                            "effort": [
+                                "low",
+                                "medium",
+                                "high"
+                            ]
+                        }
+                    },
+                    "limit": {
+                        "context": 1048576,
+                        "output": 32768
+                    }
+                }
+            }
         }
     },
     "permissions": [

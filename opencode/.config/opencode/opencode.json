@@ -168,6 +168,22 @@
                         "output": 32768
                     }
                 },
+                "Qwen4-35B-A3B-oQ4e-mtp": {
+                    "name": "Qwen4-35B-A3B-oQ4e-mtp",
+                    "capabilities": {
+                        "input": [
+                            "text",
+                            "image"
+                        ],
+                        "output": [
+                            "text"
+                        ]
+                    },
+                    "limit": {
+                        "context": 262144,
+                        "output": 32768
+                    }
+                },
                 "gemma-4-31B-it-oQ4e-mtp": {
                     "name": "gemma-4-31B-it-oQ4e-mtp",
                     "capabilities": {

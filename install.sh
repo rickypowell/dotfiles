@@ -78,6 +78,7 @@ brew install glow
 brew install golang
 # install herdr terminal workspace manager for AI coding agents
 brew install herdr
+brew install herdr-app
 # install pi coding agent
 brew install pi-coding-agent
 # install Splash engine
@@ -102,6 +103,7 @@ stow --restow ghostty
 stow --restow opencode
 stow --restow amp
 stow --restow herdr
+stow --restow herdr-app
 stow --restow pi
 # Rex is in beta as of 10-29-2026
 # There is not `brew install` as this point in time

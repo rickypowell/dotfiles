@@ -15,7 +15,88 @@ return {
 
   config = function()
     require('xcodebuild').setup({
-      -- put some options here or leave it empty to use default settings
+      project_config = {
+        search_in_parent_dirs = true,
+        reload_on_cwd_change = true,
+      },
+      commands = {
+        extra_build_args = { "-parallelizeTargets" },
+        extra_test_args = { "-parallelizeTargets" },
+        project_search_max_depth = 5,
+      },
+      test_search = {
+        file_matching = "filename_lsp",
+        -- Disable SwiftFileList target matching so Swift Testing ("SwiftTesting" log target),
+        -- "-testable" intermediate targets, and SPM sub-package tests aren't dropped.
+        target_matching = false,
+        lsp_client = "sourcekit",
+        lsp_timeout = 1000,
+      },
+      project_manager = {
+        -- Skip xcp .xcodeproj updates for files inside SwiftPM sub-packages, while allowing
+        -- app target files even if the workspace root also has a tooling Package.swift.
+        should_update_project = function(path)
+          if type(path) ~= "string" or path == "" then
+            return false
+          end
+
+          local normalized = vim.fs.normalize(vim.fn.fnamemodify(path, ":p"))
+          if vim.fs.basename(normalized) == "Package.swift" then
+            return false
+          end
+
+          local dir = normalized
+          while dir and dir ~= "" do
+            local handle = vim.uv.fs_scandir(dir)
+            if handle then
+              local has_package_swift = false
+              local has_xcode_container = false
+              local has_git = false
+
+              while true do
+                local name = vim.uv.fs_scandir_next(handle)
+                if not name then
+                  break
+                end
+                if name == "Package.swift" then
+                  has_package_swift = true
+                elseif name:match("%.xcodeproj$") or name:match("%.xcworkspace$") then
+                  has_xcode_container = true
+                elseif name == ".git" then
+                  has_git = true
+                end
+              end
+
+              if has_xcode_container then
+                return true
+              end
+              if has_package_swift then
+                return false
+              end
+              if has_git then
+                break
+              end
+            end
+
+            local parent = vim.fs.dirname(dir)
+            if not parent or parent == dir then
+              break
+            end
+            dir = parent
+          end
+
+          return true
+        end,
+      },
+      integrations = {
+        xcode_build_server = {
+          enabled = true,
+          guess_scheme = false,
+        },
+        oil_nvim = {
+          enabled = true,
+        },
+      },
     })
 
     -- vim.keymap.set("n", "<leader>X", "<cmd>XcodebuildPicker<cr>", { desc = "Show Xcodebuild Actions" })

@@ -58,6 +58,9 @@ else
   -- Apply your light theme here
   vim.cmd.colorscheme(light_theme_table.github)
 end
+-- for now, override to dark
+vim.cmd.colorscheme(dark_theme_table.github)
+
 -- settings
 -- vim.cmd.colorscheme("tokyonight-moon")
 -- vim.cmd.colorscheme("fluoromachine")

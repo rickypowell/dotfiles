@@ -62,7 +62,30 @@ brew install tree
 # install Ollama
 brew install ollama
 # install opencode
-brew install anomalyco/tap/opencode
+# Install via the official script instead of Homebrew: the Homebrew build is
+# ad-hoc code-signed, so Xcode's MCP server refuses it ("agent isn't approved
+# to use Xcode's tools") and re-prompts after every update. The official
+# installer ships a Developer ID signed binary (TeamIdentifier 5NZ4Q7NXJ4).
+# refer: https://opencode.ai/docs/
+if ! command -v opencode &> /dev/null; then
+    curl -fsSL https://opencode.ai/v2/install | bash
+    # Validate the installed binary is properly code-signed. The installer
+    # writes to ~/.opencode/bin and only updates PATH in shell rc files (not in
+    # this shell), so verify that path directly.
+    opencode_bin="$HOME/.opencode/bin/opencode"
+    if [[ ! -x "$opencode_bin" ]]; then
+        echo "\x1b[1;33mopencode: binary not found at $opencode_bin after install.\x1b[0m"
+    elif ! codesign --verify "$opencode_bin" 2>/dev/null; then
+        echo "\x1b[1;33mopencode: codesign verification failed.\x1b[0m"
+    else
+        opencode_team="$(codesign -dv "$opencode_bin" 2>&1 | sed -n 's/^TeamIdentifier=//p')"
+        if [[ -n "$opencode_team" && "$opencode_team" != "not set" ]]; then
+            echo "\x1b[32mopencode: code-signed (TeamIdentifier=$opencode_team).\x1b[0m"
+        else
+            echo "\x1b[1;33mopencode: ad-hoc signed (no TeamIdentifier); Xcode MCP may reject it.\x1b[0m"
+        fi
+    fi
+fi
 # install xcbeautify
 brew install xcbeautify
 # xcodebuild MCP

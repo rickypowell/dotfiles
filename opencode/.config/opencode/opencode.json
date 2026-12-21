@@ -3,6 +3,13 @@
     "model": "omlx/gemma-4-31B-it-oQ4e-mtp",
     "update": "auto",
     "default_agent": "build",
+    "policies": [
+        {
+            "action": "provider.use",
+            "resource": "amazon-bedrock",
+            "effect": "deny"
+        }
+    ],
     "instructions": [
         "rules/herdr-agent-work.md"
     ],
@@ -213,6 +220,9 @@
                 "baseURL": "{env:LLM_GATEWAY_BASE_URL}",
                 "apiKey": "{file:~/.llm-gateway-auth/opencode-token}"
             },
+            "discovery": {
+                "format": "openai"
+            },
             "models": {
                 "gpt-6.3-astra": {
                     "modelID": "us.openai.gpt-6.3-astra",
@@ -378,9 +388,6 @@
                     "modelID": "us.anthropic.claude-fable-5-2",
                     "name": "Claude Fable 5.2",
                     "family": "claude-fable",
-                    "compatibility": {
-                        "cacheFormat": "anthropic"
-                    },
                     "capabilities": {
                         "tools": true,
                         "temperature": false,
@@ -412,9 +419,6 @@
                     "modelID": "us.anthropic.claude-opus-5-5",
                     "name": "Claude Opus 5.5",
                     "family": "claude-opus",
-                    "compatibility": {
-                        "cacheFormat": "anthropic"
-                    },
                     "capabilities": {
                         "tools": true,
                         "temperature": false,
@@ -446,9 +450,6 @@
                     "modelID": "us.anthropic.claude-sonnet-5-5",
                     "name": "Claude Sonnet 5.5",
                     "family": "claude-sonnet",
-                    "compatibility": {
-                        "cacheFormat": "anthropic"
-                    },
                     "capabilities": {
                         "tools": true,
                         "temperature": false,
@@ -480,9 +481,6 @@
                     "modelID": "us.anthropic.claude-haiku-5-5",
                     "name": "Claude Haiku 5.5",
                     "family": "claude-haiku",
-                    "compatibility": {
-                        "cacheFormat": "anthropic"
-                    },
                     "capabilities": {
                         "tools": true,
                         "temperature": false,

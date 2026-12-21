@@ -52,12 +52,23 @@ user for anything missing:
 
 1. Confirm `PROJECT_DIR` is a git repo: `git -C "$PROJECT_DIR" rev-parse --git-dir`.
    If not, stop and explain that the coder fan-out needs git worktrees.
-2. If `$WORKSPACE` already exists, ask the user whether to resume it, start
+2. **Health-check local providers.** For every provider defined in
+   `~/.config/opencode/opencode.json` whose `settings.baseURL` points at
+   localhost, probe it with a 5-second timeout:
+
+       curl -sf -m 5 "<baseURL>/models" > /dev/null && echo UP || echo DOWN
+
+   Report which are UP and which are DOWN. Warn about any DOWN providers: a
+   fan-out that picks their models will fail at launch (retro-2026-12-20: an
+   entire batch of local-model coders died on ECONNREFUSED because the server
+   was down). Do not block — the user may start a server while Research/Plan
+   run; Phase 4 re-checks the models actually chosen.
+3. If `$WORKSPACE` already exists, ask the user whether to resume it, start
    fresh (delete it), or use a suffixed directory.
-3. `mkdir -p "$WORKSPACE/prompts" "$WORKSPACE/worktrees"`
-4. Record `BASE_SHA=$(git -C "$PROJECT_DIR" rev-parse HEAD)` — coders branch
+4. `mkdir -p "$WORKSPACE/prompts" "$WORKSPACE/worktrees"`
+5. Record `BASE_SHA=$(git -C "$PROJECT_DIR" rev-parse HEAD)` — coders branch
    from it and the reviewer diffs against it.
-5. Create the session:
+6. Create the session:
    `rex new "$SESSION_NAME" -c "$PROJECT_DIR" --window Terminal --json`
    Save `.session_id` as `SESSION_ID`. The first tab is a plain shell the user
    can use for manual intervention.
@@ -103,29 +114,44 @@ the question tool:
 
 ## Phase 4 — Code, fan out 3 (tabs: Coder/<model>)
 
-1. **Pick models.** Run `opencode models`. Choose 3 distinct, coding-capable
-   models from different families/providers where possible; avoid the model you
-   are currently running. Tell the user your picks. If fewer than 3 models are
-   available, use what exists and say so.
-2. **Create worktrees** so the coders cannot interfere with each other:
+1. **Pick models.** If the task description ($ARGUMENTS) already names
+   providers or models, use those. Otherwise run `opencode models` and ask the
+   user — with the question tool — which providers and models to use for the
+   fan-out: list the available models grouped by provider and suggest 3
+   distinct, coding-capable models from different families as a starting
+   point, avoiding the model you are currently running. Confirm the final
+   picks with the user; if fewer than 3 suitable models exist, say so.
+2. **Probe-verify every pick.** Whichever path produced them — named in the
+   task description or chosen with the user — verify each pick before
+   creating worktrees:
+   - For a pick whose provider has a localhost `settings.baseURL` in
+     `~/.config/opencode/opencode.json`, run `curl -sf -m 5 "<baseURL>/models"`
+     and confirm the server responds and the pick's model ID appears in the
+     response.
+   - For a remote provider, confirm the model appears in `opencode models`.
+   If a pick fails verification, tell the user and ask whether to fix the
+   provider (start the server, load the model) or swap that pick for one that
+   passes. Do not create worktrees until every pick is verified or the user
+   has accepted a swap.
+3. **Create worktrees** so the coders cannot interfere with each other:
 
        git -C "$PROJECT_DIR" worktree add "$WORKSPACE/worktrees/coder-$i" \
          -b "rex/$TICKET/coder-$i" "$BASE_SHA"        # i = a, b, c
 
    If a branch already exists, retry with a `-2` suffix, and so on.
-3. **Write prompts** `$WORKSPACE/prompts/coder-$i.md`: read
+4. **Write prompts** `$WORKSPACE/prompts/coder-$i.md`: read
    `$WORKSPACE/plan.md`, implement the entire plan inside the current git
    worktree (your working directory) only, run the available tests, and commit
    everything with the message `"$TICKET: implementation (<model>)"`. Do not
    push. Do not touch the main working tree or the other worktrees.
-4. **Launch** all three tabs, each labeled `Coder/<model-slug>` where the slug
+5. **Launch** all three tabs, each labeled `Coder/<model-slug>` where the slug
    is the model ID with `/` replaced by `-` (e.g.
    `Coder-lmstudio-qwen3-coder-30b`), passing `--model <provider/model>`, with
    cwd set to that coder's worktree.
-5. **Wait** for all three blocks, recording each exit code — you may wait for
+6. **Wait** for all three blocks, recording each exit code — you may wait for
    them concurrently in one shell command using `&` and `wait`. If a coder
-   fails, capture its output, pick the next candidate model, relaunch that tab,
-   and wait again.
+   fails, capture its output, agree the next candidate model with the user
+   (respecting any preferences they stated), relaunch that tab, and wait again.
 
 ## Phase 5 — Review (tab: Reviewer)
 

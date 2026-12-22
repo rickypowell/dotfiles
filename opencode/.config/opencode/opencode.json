@@ -905,5 +905,8 @@
             "resource": "~/.herdr/**",
             "effect": "allow"
         }
+    ],
+    "plugins": [
+      "opencode-mobile-notifications"
     ]
 }

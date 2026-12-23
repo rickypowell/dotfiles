@@ -1,6 +1,5 @@
 {
     "$schema": "https://opencode.ai/config.json",
-    "model": "omlx/gemma-4-31B-it-oQ4e-mtp",
     "update": "auto",
     "default_agent": "build",
     "policies": [
@@ -11,7 +10,7 @@
         }
     ],
     "instructions": [
-        "rules/herdr-agent-work.md"
+        "~/.config/opencode/rules/herdr-agent-work.md"
     ],
     "mcp": {
         "servers": {

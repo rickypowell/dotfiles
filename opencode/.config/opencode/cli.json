@@ -27,6 +27,7 @@
     },
     "attention": {
       "notifications": true,
-      "sound": true
+      "sound": true,
+      "volume": 0.7999999999999999
     }
 }

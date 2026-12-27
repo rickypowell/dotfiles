@@ -10,7 +10,7 @@
         "single": false
     },
     "session": {
-        "sidebar": "hide",
+        "sidebar": "auto",
         "scrollbar": true,
         "thinking": "hide",
         "verbosity": "low",
@@ -29,5 +29,8 @@
       "notifications": true,
       "sound": true,
       "volume": 0.7999999999999999
-    }
+    },
+    "plugins": [
+      "opencode-tui-usage"
+    ]
 }

@@ -9,32 +9,6 @@
             "effect": "deny"
         }
     ],
-    "mcp": {
-        "servers": {
-            "xcodebuildmcp": {
-                "type": "local",
-                "command": [
-                    "xcodebuildmcp",
-                    "mcp"
-                ]
-            },
-            "Xcode": {
-                "type": "local",
-                "command": [
-                    "xcrun",
-                    "mcpbridge"
-                ]
-            },
-            "axiom": {
-                "type": "local",
-                "command": [
-                    "npx",
-                    "-y",
-                    "axiom-mcp"
-                ]
-            }
-        }
-    },
     "providers": {
         "lmstudio": {
             "name": "LM Studio (local)",
@@ -903,6 +877,7 @@
         }
     ],
     "plugins": [
-      "opencode-mobile-notifications"
+      "opencode-mobile-notifications",
+      "@chenlongapps/opencode-token-usage"
     ]
 }

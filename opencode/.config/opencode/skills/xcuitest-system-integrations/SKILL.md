@@ -1,6 +1,8 @@
 ---
 name: XCUITest System Integrations
 description: Authoring and debugging XCUIAutomation (XCUITest) UI tests that interact with built-in system integrations — TCC permission prompts, HealthKit authorization sheets, push and local notification banners, Settings and SpringBoard navigation, sign-in sheets. Use when writing UI tests that need system-app bundle identifiers, handle system alerts, or test HealthKit or notification integrations.
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # XCUITest System Integrations

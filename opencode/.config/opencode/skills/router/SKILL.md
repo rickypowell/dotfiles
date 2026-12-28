@@ -35,7 +35,10 @@ if one fits, load every matching skill, then work the task through them.
    read that skill's `SKILL.md` directly. Do not answer from this file alone
    when a skill matches.
 6. **Apply.** Follow each loaded skill and the matched playbook. Load
-   additional skills later when a step calls for them.
+   additional skills later when a step calls for them. Route codebase
+   exploration to a `scout` or `explore` subagent with concrete questions;
+   keep your own reads to roughly 8 tool calls before dispatch and keep only
+   the returned summary.
 7. **Fallback.** If no skill or playbook matches, say so briefly and continue
    with the project's normal conventions.
 
@@ -49,6 +52,9 @@ that shaped a decision and the specific choice it changed.
 
 **Just do it.** Reversible work and external actions (team chat, ticket
 updates, starting evals) proceed without asking. Use any available tool.
+
+**Draft = propose.** "Draft X" means echo X in full and wait for approval
+before executing (see `worker.md`).
 
 **Always pause** for irreversible writes: force-push to a shared branch,
 deploys, deleting data, or messages to people outside the run.
@@ -64,3 +70,7 @@ back when a suggestion does not earn its place. Candor over sycophancy.
 - Discover dynamically; never hardcode skill names or routes here.
 - Announce which skills and playbook you loaded and why, one line each.
 - Load only what the task needs.
+- Subagent model: if the user names one, list matches on the current provider
+  via `tools.opencode.models`; if more than one matches, ask with the
+  `question` tool (exact IDs + variants) before dispatching. Never pick
+  silently. If none is named, use the current running model.

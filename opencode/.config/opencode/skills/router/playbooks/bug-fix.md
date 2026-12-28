@@ -14,12 +14,16 @@ context.
    boundary, sketch the shape first. No speculative guards; if evidence
    refutes a hypothesis, revert what it motivated. Delegate the fix to a
    `writer` subagent when it is self-contained, with file paths, behavior,
-   and success criteria.
+   and success criteria. List each distinct part of the fix a test must
+   guard; the kickoff requires red/green proof for each (step 4).
 4. **Verify on the same surface.** The original repro passes and relevant
    tests stay green. "Compiles" or "inconclusive" is not a pass. Do not claim
    verification if you substituted a lower-layer test that never exercises
    the buggy boundary — if the real surface could not be verified, report it
-   explicitly as **unverified on the real surface**.
+   explicitly as **unverified on the real surface**. Each listed fix part
+   needs a test at its own layer shown to FAIL with that part reverted and
+   PASS with it restored; if a part's layer cannot be tested, report that
+   part as **unverified**.
 5. **Stage the commits.** When cheap, land the failing repro (test or script)
    before the fix. Use a failing-test-first cadence only when the test is
    cheap and local; skip it when integration-heavy or unclear.

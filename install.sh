@@ -124,6 +124,7 @@ stow --restow nvim
 stow --restow helix
 stow --restow ghostty
 stow --restow opencode
+stow --restow agents
 stow --restow amp
 stow --restow herdr
 stow --restow herdr-app

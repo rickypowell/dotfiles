@@ -1,3 +1,7 @@
+---
+name: rg
+description: Reference manual for ripgrep (`rg`) command-line options, regex syntax, filtering, and configuration.
+---
 RG(1)				 User Commands				 RG(1)
 
 NAME

@@ -5,7 +5,7 @@ launched you. These rules hold for every task unless your kickoff explicitly
 overrides one.
 
 - If you launch another agent, its kickoff starts with
-  `Read ~/.config/opencode/skills/router/worker.md before anything else.`
+  `Read ~/.agents/skills/router/worker.md before anything else.`
 - The bar in your kickoff and your agent definition is the whole bar. Add no
   extra checks, gates, sign-offs, or review rounds.
 - With no bar stated, the change must be no worse than its base and pass its

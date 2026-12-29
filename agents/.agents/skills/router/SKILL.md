@@ -1,6 +1,6 @@
 ---
 name: Router
-description: Dynamically discover and apply the best available OpenCode skills for the user's prompt. Use when invoked via /router or when asked to route a task through matching skills and playbooks.
+description: Dynamically discover and apply the best available agent skills for the user's prompt. Use when invoked via /router or when asked to route a task through matching skills and playbooks.
 disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false
@@ -16,9 +16,9 @@ if one fits, load every matching skill, then work the task through them.
 1. **Restate the goal.** In one line, state the user's goal and the smallest
    change that satisfies it.
 2. **Discover skills.** Glob these paths for `*/SKILL.md`:
-   - `~/.config/opencode/skills/*/SKILL.md`
-   - `.opencode/skills/*/SKILL.md`
-   - `~/.agents/skills/*/SKILL.md` (if it exists)
+   - `~/.agents/skills/*/SKILL.md`
+   - `.agents/skills/*/SKILL.md` (if it exists)
+   - Any other skill directories configured for the current harness (if they exist)
 
    Read each file's frontmatter `name` and `description`. Skip this skill.
 3. **Select skills.** Match the prompt against descriptions. Prefer specific
@@ -32,10 +32,9 @@ if one fits, load every matching skill, then work the task through them.
 
    If one matches, read it and copy its steps into the todo list verbatim
    before starting work.
-5. **Load skills.** Load each skill by exact ID (via the `skill` tool in
-   OpenCode or by reading `skill://<id>` in omp). If loading fails, read that
-   skill's `SKILL.md` directly. Do not answer from this file alone when a skill
-   matches.
+5. **Load skills.** Load each skill by exact ID using the runtime's skill
+   loader. If loading fails, read that skill's `SKILL.md` directly. Do not
+   answer from this file alone when a skill matches.
 6. **Apply.** Follow each loaded skill and the matched playbook. Load
    additional skills later when a step calls for them. Route codebase
    exploration to a `scout` or `explore` subagent with concrete questions;
@@ -73,6 +72,6 @@ back when a suggestion does not earn its place. Candor over sycophancy.
 - Announce which skills and playbook you loaded and why, one line each.
 - Load only what the task needs.
 - Subagent model: if the user names one, list matches on the current provider
-  via `tools.opencode.models`; if more than one matches, ask with the
-  `question` tool (exact IDs + variants) before dispatching. Never pick
-  silently. If none is named, use the current running model.
+  via the runtime's model list; if more than one matches, ask the user
+  (exact IDs + variants) before dispatching. Never pick silently. If none is
+  named, use the current running model.

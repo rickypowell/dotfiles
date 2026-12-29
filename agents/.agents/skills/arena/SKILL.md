@@ -63,7 +63,7 @@ If `--models` is provided, use those (cycle if fewer than `--count`).
 
 Otherwise, auto-select:
 
-1. Run `opencode models` to list available models.
+1. List available models for the current runtime.
 2. Pick `--count` distinct, coding-capable chat models from different families.
    Avoid the model you are currently running. Prefer a mix of providers
    (local: lmstudio, ollama, omlx; remote: llm-gateway).

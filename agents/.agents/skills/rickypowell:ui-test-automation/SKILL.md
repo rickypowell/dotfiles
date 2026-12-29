@@ -5,7 +5,7 @@ description: Umbrella router for UI test automation work. Use when writing, debu
 
 # UI Test Automation
 
-This is a router skill. Identify the task's UI-testing specialty, then load the matching skill with the `skill` tool **before** writing, editing, or debugging tests. Do not answer from this file alone when a route matches.
+This is a router skill. Identify the task's UI-testing specialty, then load the matching skill by exact ID (via the `skill` tool in OpenCode or by reading `skill://<id>` in omp) **before** writing, editing, or debugging tests. Do not answer from this file alone when a route matches.
 
 ## Routes
 
@@ -13,7 +13,7 @@ This is a router skill. Identify the task's UI-testing specialty, then load the 
 | --- | --- |
 | XCUITest / XCUIAutomation tests driving built-in iOS system UI: TCC permission prompts, HealthKit authorization sheets, push/local notification banners, Settings or SpringBoard navigation, sign-in sheets; tasks needing system bundle identifiers or permission state setup/reset | `xcuitest-system-integrations` |
 
-Always pass the exact ID to the `skill` tool. Specialized skills may set `metadata.opencode/autoinvoke: false` so they stay out of the model's advertised skill list and are loaded only through this router. They remain registered and loadable by ID.
+Always load by exact ID (`skill` tool in OpenCode, `skill://<id>` in omp). Specialized skills may set `metadata.opencode/autoinvoke: false` (and `disable-model-invocation: true` for omp) so they stay out of the model's advertised skill list and are loaded only through this router. They remain registered and loadable by ID.
 
 ## Rules
 

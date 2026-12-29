@@ -1,6 +1,7 @@
 ---
 name: Router
 description: Dynamically discover and apply the best available OpenCode skills for the user's prompt. Use when invoked via /router or when asked to route a task through matching skills and playbooks.
+disable-model-invocation: true
 metadata:
   opencode/autoinvoke: false
 ---
@@ -31,9 +32,10 @@ if one fits, load every matching skill, then work the task through them.
 
    If one matches, read it and copy its steps into the todo list verbatim
    before starting work.
-5. **Load skills.** Call the `skill` tool with each exact ID. If loading fails,
-   read that skill's `SKILL.md` directly. Do not answer from this file alone
-   when a skill matches.
+5. **Load skills.** Load each skill by exact ID (via the `skill` tool in
+   OpenCode or by reading `skill://<id>` in omp). If loading fails, read that
+   skill's `SKILL.md` directly. Do not answer from this file alone when a skill
+   matches.
 6. **Apply.** Follow each loaded skill and the matched playbook. Load
    additional skills later when a step calls for them. Route codebase
    exploration to a `scout` or `explore` subagent with concrete questions;
